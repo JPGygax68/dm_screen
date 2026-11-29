@@ -397,60 +397,59 @@ function confirmDiscard(): boolean {
         class="p-2 w-full"
       >
         <template #summary>
-          <div class="w-full">
-            <div class="group-open:hidden text-[80%] flex flex-row flex-wrap gap-x-2 gap-y-1">
-              <span v-if="!form.pcClass">(No class selected yet ⟶ no primary abilities)</span>
+          <div
+            class="group-open:hidden flex flex-row flex-wrap gap-x-2 gap-y-1 items-baseline"
+          >
+            <span class="font-bold">Attribs:</span>
+            <span
+              v-for="(key, _) in abilityKeys"
+              :key="key"
+              class="text-[80%] shrink-0 border rounded-md py-0 after:not-last:content-[','] px-1 hidden sm:inline"
+              :class="{
+                inline: !!abilityModifiers[key] || savingThrows[key],
+                'border-dashed': abilityModifiers[key] < 0,
+              }"
+            >
               <span
-                v-else
-                v-for="(key, _) in abilityKeys"
-                :key="key"
-                class="shrink-0 border rounded-md py-0 after:not-last:content-[','] px-1 hidden sm:inline"
                 :class="{
-                  inline: !!abilityModifiers[key] || savingThrows[key],
-                  'border-dashed': abilityModifiers[key] < 0,
+                  'font-weight': primaryClassAbilities.includes(key) ? 'font-bold' : '',
                 }"
-              >
-                <span
-                  :class="{
-                    'font-weight': primaryClassAbilities.includes(key) ? 'font-bold' : '',
-                  }"
-                  >{{ key.toUpperCase() }}
-                </span>
-                <!-- We only display the ability score on wider screens -->
-                <span class="hidden sm:inline"
-                  >: {{ form.abilityScores[key] }}
-                  <!-- ... and the modifier (if any) is displayed in parentheses-->
-                  <span v-if="!!abilityModifiers[key]">
-                    (<span
-                      :style="{
-                        'font-weight': 400 + 150 * abilityModifiers[key],
-                      }"
-                      >{{ abilityModifiersAsText[key] }}</span
-                    >)
-                  </span>
-                </span>
-                <!-- On really small screens, we only display the modifier, without parentheses -->
-                <span
-                  id="modifier"
-                  class="inline sm:hidden"
-                  :style="{
-                    'font-weight': 400 + 150 * abilityModifiers[key],
-                  }"
-                >
-                  {{ " " + abilityModifiersAsText[key] + " " }}
-                </span>
-                <!-- We always display the saving throw icon if applicable -->
-                <span v-if="savingThrows[key]">
-                  <img
-                    src="/assets/tw-dnd/icons/dice/roll.svg"
-                    alt="Saving Throw"
-                    class="w-4 inline opacity-50"
-                  />
+                >{{ key.toUpperCase() }}
+              </span>
+              <!-- We only display the ability score on wider screens -->
+              <span class="hidden sm:inline"
+                >: {{ form.abilityScores[key] }}
+                <!-- ... and the modifier (if any) is displayed in parentheses-->
+                <span v-if="!!abilityModifiers[key]">
+                  (<span
+                    :style="{
+                      'font-weight': 400 + 150 * abilityModifiers[key],
+                    }"
+                    >{{ abilityModifiersAsText[key] }}</span
+                  >)
                 </span>
               </span>
-            </div>
-            <div class="hidden group-open:block font-bold">Ability Scores</div>
+              <!-- On really small screens, we only display the modifier, without parentheses -->
+              <span
+                id="modifier"
+                class="inline sm:hidden"
+                :style="{
+                  'font-weight': 400 + 150 * abilityModifiers[key],
+                }"
+              >
+                {{ " " + abilityModifiersAsText[key] + " " }}
+              </span>
+              <!-- We always display the saving throw icon if applicable -->
+              <span v-if="savingThrows[key]">
+                <img
+                  src="/assets/tw-dnd/icons/dice/roll.svg"
+                  alt="Saving Throw"
+                  class="w-4 inline opacity-50"
+                />
+              </span>
+            </span>
           </div>
+          <div class="hidden group-open:block font-bold">Ability Scores</div>
         </template>
         <table
           id="ability-scores"
@@ -557,6 +556,7 @@ function confirmDiscard(): boolean {
                 />
               </td>
               <td align="center">
+                <!-- TODO: give info when tapped, in particular if no class has been selected yet -->
                 <input type="checkbox" disabled :checked="savingThrows[key]" />
               </td>
             </tr>
