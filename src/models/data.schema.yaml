@@ -61,16 +61,49 @@ type: object
         items:
           "$ref": "#/$defs/PlayerCharacter"
         uniqueItems: true
-      encounters:
+      # encounters:
+      #   type: array
+      #   description: List of encounters in the campaign
+      #   items:
+      #     "$ref": "#/$defs/Encounter"
+      journal:
         type: array
-        description: List of encounters in the campaign
+        description: Campaign journal entries
         items:
-          "$ref": "#/$defs/Encounter"
+          "$ref": "#/$defs/JournalEntry"
+        uniqueItems: true
     required:
       - id
       - name
       - party
     # - encounters
+    additionalProperties: false
+
+  JournalEntry:
+    type: object
+    title: JournalEntry
+    description: A journal entry within a campaign
+    properties:
+      id: { "$ref": "#/$defs/GlobalId", description: "Globally unique journal entry identifier" }
+      title: { type: string, description: "Journal entry title", minLength: 1 }
+      timestamp:
+        {
+          type: string,
+          description: "Timestamp of the journal entry (format may vary depending on the game world)",
+        }
+      location: { type: string, description: "Location (in-game) of the journal entry (optional)" }
+      content:
+        { type: oneOf, items: [{ type: string }], description: "Content of the journal entry" }
+      createdAt:
+        {
+          type: datetime,
+          description: "Real-world date & time at which the journal entry was created",
+        }
+    required:
+      - id
+      - title
+      - content
+      - createdAt
     additionalProperties: false
 
   Encounter:
