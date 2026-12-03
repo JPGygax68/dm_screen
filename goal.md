@@ -18,6 +18,10 @@ The goal of this project is to create a digital "Dungeon Master" screen for Dung
 The application should run on:
 
 - Tablets in landscape orientation (primary target) — the main use case is a DM tracking a campaign live at the table on a tablet.
-- Laptops (secondary target)
-
-Smartphones are *not* an intended target platform, being too limited in display surface and ease of input.
+- Smartphones 
+    Contrary to initial planning, smartphones should be considered primary targets in spite of the limited display surface and input constraints, simply so as to ensure games can be played even when only a phone is available. Future versions might even support player interfaces synchronized with the main DM screen or smartphone.
+- Laptops
+    Laptops should be given equal treatment to smartphones and tablets, in spite of the challenges involved in adapting the interface to different input methods and screen sizes.
+    Laptops should also be considered as equals to desktop computers for campaign preparation and management.
+- Desktop computers
+    Desktop computers should be treated as the preferred platform for campaign preparation and, in possible future versions, for online live play.

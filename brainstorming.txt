@@ -1,0 +1,6 @@
+- "Jump-in" engine
+  - Ask players ("Quick-start wizard"?)
+    - What kind of game? (optional: beginner DMs prob. only know one setting)
+    - Where do you start? (Village, big city, forest, road, inn)
+    - Who are each of you? (generic things only, no need for stat blocks yet)
+    - 
