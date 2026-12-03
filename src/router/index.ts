@@ -13,6 +13,7 @@ import SchemaCollectionView from "@/views/SchemaCollectionView.vue";
 import SchemaEntityView from "@/views/SchemaEntityView.vue";
 import PartyCollectionView from "@/views/PartyCollectionView.vue";
 import PlayerCharacterView from "@/views/PlayerCharacterView.vue";
+import JournalView from "@/views/JournalView.vue";
 
 export function createAppRouter(schemaDocument: object) {
   const schema = resolveSchema(
@@ -22,10 +23,11 @@ export function createAppRouter(schemaDocument: object) {
     layout: CampaignsLayout,
     rootCollection: (field: string) =>
       field === "campaigns" ? CampaignListView : SchemaCollectionView,
-    collection: (parentType: string, field: string): Component =>
-      parentType === "Campaign" && field === "party"
-        ? PartyCollectionView
-        : SchemaCollectionView,
+    collection: (parentType: string, field: string): Component => {
+      if (parentType === "Campaign" && field === "party") return PartyCollectionView;
+      if (parentType === "Campaign" && field === "journal") return JournalView;
+      return SchemaCollectionView;
+    },
     entity: (entityType: string): Component => {
       if (entityType === "Campaign") return CampaignDetailView;
       if (entityType === "PlayerCharacter") return PlayerCharacterView;

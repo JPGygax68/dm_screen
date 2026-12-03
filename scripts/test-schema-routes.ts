@@ -44,9 +44,11 @@ assert.ok(routePaths.includes("/campaigns/:campaignId"));
 assert.ok(routePaths.includes("/campaigns/:campaignId/party"));
 assert.ok(routePaths.includes("/campaigns/:campaignId/party/:playerCharacterId"));
 assert.ok(routePaths.includes("/campaigns/:campaignId/party/new"));
+assert.ok(routePaths.includes("/campaigns/:campaignId/journal"));
 assert.ok(routePaths.includes("/campaigns/:campaignId/encounters/:encounterId"));
 assert.ok(routePaths.includes("/campaigns/:campaignId/encounters/:encounterId/participants/:participantId"));
 assert.ok(routeNames.has("campaign-party-new"));
 assert.ok(routeNames.has("campaign-party-collection"));
+assert.ok(routeNames.has("campaign-journal-collection"));
 
 console.log("Schema-derived route tests passed.");

@@ -67,15 +67,43 @@ assert.deepEqual((pc as { abilityBonuses: Record<string, number> }).abilityBonus
   cha: 0
 });
 
+// Journal entries need no title and retain their text, timestamp and append order.
+const journal = (campaign as { journal: unknown[] }).journal;
+const createdAt = "2026-12-03T21:14:00.000Z";
+const firstEntryId = store.beginDraft("JournalEntry", { content: "First line\nSecond line", createdAt });
+await store.commitDraft(firstEntryId, "JournalEntry", {
+  type: "Campaign", id: (campaign as { id: string }).id, field: "journal", collection: journal
+});
+const secondEntryId = store.beginDraft("JournalEntry", { content: "Another entry", createdAt });
+await store.commitDraft(secondEntryId, "JournalEntry", {
+  type: "Campaign", id: (campaign as { id: string }).id, field: "journal", collection: journal
+});
+const invalidEntryId = store.beginDraft("JournalEntry", { content: 42, createdAt: "not a date" });
+await assert.rejects(
+  store.commitDraft(invalidEntryId, "JournalEntry", {
+    type: "Campaign", id: (campaign as { id: string }).id, field: "journal", collection: journal
+  }),
+  EntityValidationError
+);
+store.cancelDraft(invalidEntryId);
+assert.equal(journal.length, 2);
+
 // A fresh store instance backed by the same adapter reconstructs the identical nested graph.
 setActivePinia(createPinia());
 configureDataStore(dataSchema, adapter);
 const reloadedStore = useDataStore();
 await reloadedStore.load();
 assert.equal(reloadedStore.roots.campaigns.length, 1);
-const reloadedCampaign = reloadedStore.roots.campaigns[0] as { party: { name: string }[] };
+const reloadedCampaign = reloadedStore.roots.campaigns[0] as {
+  party: { name: string }[];
+  journal: { id: string; title?: string; content: string; createdAt: string }[];
+};
 assert.equal(reloadedCampaign.party.length, 2);
 assert.equal(reloadedCampaign.party[1].name, "Elandra");
+assert.deepEqual(reloadedCampaign.journal, [
+  { id: firstEntryId, content: "First line\nSecond line", createdAt },
+  { id: secondEntryId, content: "Another entry", createdAt },
+]);
 
 const reloadedPc = reloadedCampaign.party[1] as { id: string; name: string; species: string };
 await reloadedStore.updateEntity("PlayerCharacter", { ...reloadedPc, name: "Elandra Brightwood" });

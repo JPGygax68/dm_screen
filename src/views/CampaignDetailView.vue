@@ -23,12 +23,20 @@ const campaign = computed(() => {
           <h1 class="font-display text-3xl">{{ campaign.name }}</h1>
           <p v-if="campaign.description" class="mt-2 text-ink/65">{{ campaign.description }}</p>
         </div>
-        <RouterLink
-          :to="{ name: 'campaign-party-new', params: { campaignId: campaign.id } }"
-          class="bg-moss-dark px-4 py-3 text-sm font-bold text-paper transition hover:bg-moss"
-        >
-          Add party member
-        </RouterLink>
+        <div class="flex flex-wrap gap-2">
+          <RouterLink
+            :to="{ name: 'campaign-journal-collection', params: { campaignId: campaign.id } }"
+            class="border border-moss-dark px-4 py-3 text-sm font-bold text-moss-dark transition hover:bg-white/55"
+          >
+            Adventure journal
+          </RouterLink>
+          <RouterLink
+            :to="{ name: 'campaign-party-new', params: { campaignId: campaign.id } }"
+            class="bg-moss-dark px-4 py-3 text-sm font-bold text-paper transition hover:bg-moss"
+          >
+            Add party member
+          </RouterLink>
+        </div>
       </div>
     </section>
 

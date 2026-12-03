@@ -89,19 +89,19 @@ type: object
       timestamp:
         {
           type: string,
-          description: "Timestamp of the journal entry (format may vary depending on the game world)",
+          description: "In-game timestamp of the journal entry (format may vary depending on the game world)",
         }
       location: { type: string, description: "Location (in-game) of the journal entry (optional)" }
       content:
-        { type: oneOf, items: [{ type: string }], description: "Content of the journal entry" }
+        { oneOf: [{ type: string }], description: "Content of the journal entry" }
       createdAt:
         {
-          type: datetime,
+          type: string,
+          format: date-time,
           description: "Real-world date & time at which the journal entry was created",
         }
     required:
       - id
-      - title
       - content
       - createdAt
     additionalProperties: false
